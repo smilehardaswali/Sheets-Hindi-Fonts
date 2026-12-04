@@ -580,7 +580,7 @@ fn font_combo(app: &mut SheetApp, ui: &mut Ui, st: &Style) {
     control_keytip(app, ui, &resp, "home.fontName");
     let forced = invoke(app, "home.fontName");
     let families = crate::fonts::families();
-let items: Vec<(&str, String)> = families.iter().map(|f| (f.as_str(), f.clone())).collect()
+    let items: Vec<(&str, String)> = families.iter().map(|f| (f.as_str(), f.clone())).collect()
     if let ComboResult::Picked(value) = editable_combo(ui, &resp, "font", &name, &items, forced) {
         act(app, "home.fontName", json!({"name": value}));
     }
